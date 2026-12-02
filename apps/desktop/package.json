@@ -1,0 +1,24 @@
+{
+  "name": "@nabu/desktop",
+  "productName": "Nabu",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build": "node build.mjs && vite build",
+    "dev": "node build.mjs && vite build && electron ."
+  },
+  "dependencies": {
+    "@nabu/shared": "*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.5.0",
+    "vite": "^8.4.0"
+  }
+}

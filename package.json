@@ -1,0 +1,17 @@
+{
+  "name": "nabu",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "typecheck": "tsc -p packages/agentd && tsc -p apps/desktop",
+    "build": "npm run build -w @nabu/agentd && npm run build -w @nabu/desktop",
+    "dev": "npm run build -w @nabu/agentd && npm run dev -w @nabu/desktop",
+    "agentd": "npm run build -w @nabu/agentd && node packages/agentd/dist/agentd.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "esbuild": "^0.25.0",
+    "@types/node": "^24.0.0"
+  }
+}

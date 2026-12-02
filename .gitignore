@@ -1,0 +1,35 @@
+# Dependencies and build output
+node_modules/
+dist/
+out/
+release/
+*.tsbuildinfo
+*.log
+
+# Local data: never commit databases, sessions, keys or env files
+.nabu/
+.nabu-data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+auth_info*/
+wa-auth*/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Private research and reports (kept locally, not part of the open-source repo)
+research/
+research_notes/
+reports/
+
+# Editor / OS / tooling
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
