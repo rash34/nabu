@@ -57,17 +57,14 @@ You decide how much it may do alone, per conversation: **observer → advisor �
 
 ## How it works
 
-```
- Sources               Understand               Decide                    Act                   Verify
-┌──────────┐      ┌──────────────────┐    ┌──────────────────┐    ┌──────────────────┐   ┌──────────────────┐
-│ E-mail   │      │ local model →    │    │ notice rules +   │    │ draft reply      │   │ watch the thread │
-│ WhatsApp │ ───▶ │ schema-bound     │──▶ │ learned weights, │──▶ │ web research     │──▶│ goal review with │
-│ (more    │      │ facts, entities, │    │ reflection over  │    │ code change +    │   │ quoted evidence  │
-│  soon)   │      │ world model      │    │ open threads     │    │ commit (push ok?)│   │ follow-up card   │
-└──────────┘      └──────────────────┘    └────────┬─────────┘    └──────────────────┘   └──────────────────┘
-                                                   │
-                                          card: "Shall I do it?"
-                                          autonomy level decides who presses yes
+```mermaid
+flowchart LR
+    S["📥 <b>Sources</b><br/>E-mail · WhatsApp"] --> U["🧠 <b>Understand</b><br/>local model → facts,<br/>people, world model"]
+    U --> D["🤔 <b>Decide</b><br/>notice rules + learned weights,<br/>reflection on open threads"]
+    D --> C{{"💬 I noticed this.<br/>Shall I do it?"}}
+    C -->|"yes (or autonomy level)"| A["⚙️ <b>Act</b><br/>draft & send reply · web research<br/>code change + commit (push on approval)"]
+    A --> V["✅ <b>Verify</b><br/>watch the thread · goal review<br/>with quoted evidence"]
+    V -.->|"not done yet"| D
 ```
 
 **Architecture**
