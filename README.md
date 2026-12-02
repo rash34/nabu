@@ -58,12 +58,12 @@ You decide how much it may do alone, per conversation: **observer → advisor �
 ## How it works
 
 ```mermaid
-flowchart LR
-    S["📥 <b>Sources</b><br/>E-mail · WhatsApp"] --> U["🧠 <b>Understand</b><br/>local model → facts,<br/>people, world model"]
-    U --> D["🤔 <b>Decide</b><br/>notice rules + learned weights,<br/>reflection on open threads"]
-    D --> C{{"💬 I noticed this.<br/>Shall I do it?"}}
-    C -->|"yes (or autonomy level)"| A["⚙️ <b>Act</b><br/>draft & send reply · web research<br/>code change + commit (push on approval)"]
-    A --> V["✅ <b>Verify</b><br/>watch the thread · goal review<br/>with quoted evidence"]
+flowchart TD
+    S["📥 Sources<br/>e-mail · WhatsApp"] --> U["🧠 Understand<br/>local model turns messages into facts and people"]
+    U --> D["🤔 Decide<br/>notice rules, learned weights, reflection"]
+    D --> C{{"💬 I noticed this. Shall I do it?"}}
+    C -->|"you say yes, or the autonomy level allows it"| A["⚙️ Act<br/>reply · web research · code change + commit"]
+    A --> V["✅ Verify<br/>watch the thread until the other side confirms"]
     V -.->|"not done yet"| D
 ```
 
